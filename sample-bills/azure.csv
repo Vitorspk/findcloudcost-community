@@ -1,0 +1,4 @@
+Date,SubscriptionName,MeterCategory,CostInBillingCurrency,BillingCurrencyCode
+01/12/2026,Development,Virtual Machines,44.25,USD
+01/12/2026,Development,Storage,8.25,USD
+01/13/2026,Development,Storage,-1.25,USD

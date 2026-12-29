@@ -1,0 +1,5 @@
+Invoice month,Service description,SKU description,Cost type,Currency,Unrounded cost,Cost
+202601,Cloud SQL,Database,Regular,USD,21.134,21.13
+202601,Cloud SQL,Credit,Regular,USD,-1.129,-1.13
+202601,Cloud Storage,Standard,Regular,USD,4.005,4.01
+202601,,,Total,USD,24.01,24.01
