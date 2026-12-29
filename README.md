@@ -1,5 +1,9 @@
 # FindCloudCost Community
 
+[Download the free FinOps practice kit](https://github.com/Vitorspk/findcloudcost-community/releases/download/v1.0.0/FindCloudCost-Practice-Kit.zip) · [FindCloudCost on X](https://x.com/findcloudcost)
+
+Unzip the folder and open **START-HERE.html** in your browser. Work through four short exercises on growth, credits, total rows and missing costs. Reveal each answer when you are ready. The worksheet works offline and includes a monthly review checklist. No installation or signup required.
+
 [![Find cloud waste. Keep your data private.](screenshots/community-cover.png)](https://findcloudcost.com/workspace/)
 
 Practice reading cloud bills with five small, fictional CSVs. Each exercise works on paper, in a spreadsheet or in the free [FindCloudCost workspace](https://findcloudcost.com/workspace/). No account, payment card or cloud key is needed.

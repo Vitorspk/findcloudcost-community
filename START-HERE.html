@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Four cloud bill checks | FindCloudCost</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#11284a;background:#f1f6fc;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1040px;padding:clamp(16px,4vw,46px);margin:auto}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header b{font-size:1.35rem;letter-spacing:-.055em}header b span{color:#1a50e3}
+header small,.label{font:700 .8rem/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#30608b}
+h1,h2{text-wrap:balance;font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.1}
+h1{font-size:clamp(2.1rem,6vw,3.7rem);margin:34px 0 10px}h2{font-size:1.65rem;margin:.5em 0}
+p{margin:10px 0}a,summary{color:#1346b9;font-weight:600;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid #0b837c;outline-offset:3px}
+.intro{max-width:69ch;color:#38516c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:18px;margin:28px 0}
+article{display:flex;flex-direction:column;padding:clamp(16px,3vw,26px);border:1px solid #d3dfec;border-radius:15px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums}
+td,th{padding:7px 4px;text-align:right;border-bottom:1px solid #dae4f0}
+th:first-child,td:first-child{text-align:left}th{color:#425975;font-size:.85rem}
+details{margin:16px 0;padding:12px 14px;background:#eef5ff;border-radius:9px}
+details[open]{background:#e4f7f4}summary{cursor:pointer}details[open] summary{color:#086457}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
+footer{border-top:1px solid #cbd9e9;padding-top:18px;font-size:.95rem}
+@media(max-width:400px){td,th{font-size:.81rem}h2{font-size:1.42rem}}
+@media print{body{background:white;font-size:10pt}main{padding:0}.grid{display:block}article{break-inside:avoid;border:0;border-bottom:1px solid #9ab;padding:12px 0}.links{display:none}h1{font-size:24pt}}
+</style>
+<main>
+<header><b>Find<span>Cloud</span>Cost</b><small>FinOps practice kit / 01</small></header>
+<h1>Four cloud billing traps</h1>
+<p class="intro">Test your instincts with four fictional bills in USD. Pick an answer before you open the explanation. Everything works offline after you unzip the kit. Links labeled “online” open FindCloudCost in your browser.</p>
+<div class="grid">
+<article>
+<div class="label">01 &nbsp; AWS</div>
+<h2>Which service drove the increase?</h2>
+<table aria-label="Monthly AWS charges"><thead><tr><th>Service</th><th>January</th><th>February</th></tr></thead>
+<tbody><tr><td>EC2</td><td>$90</td><td>$106</td></tr><tr><td>S3</td><td>$15</td><td>$21</td></tr></tbody></table>
+<p>One service grew by 40%. Which one explains most of the extra $22?</p>
+<details><summary>Check the dollar changes</summary><p><strong>EC2 added $16</strong>, about 73% of the increase. S3 grew by 40% but added only $6. Check usage volume and rates before deciding whether to resize anything.</p></details>
+<div class="links"><a href="sample-bills/aws.csv" download>AWS CSV</a><a href="https://findcloudcost.com/aws-cost-analyzer/">AWS demo (online)</a></div>
+</article>
+<article>
+<div class="label">02 &nbsp; Azure</div>
+<h2>Did you count the credit?</h2>
+<table aria-label="Azure line items"><thead><tr><th>Item</th><th>Amount</th></tr></thead>
+<tbody><tr><td>Virtual machines</td><td>$44.25</td></tr><tr><td>Storage</td><td>$8.25</td></tr><tr><td>Storage credit</td><td>−$1.25</td></tr></tbody></table>
+<p>A report shows $52.50 for these two days. Does it reconcile?</p>
+<details><summary>Reconcile the net cost</summary><p><strong>The net cost is $51.25.</strong> Storage contributes $7 after the credit. Keep the adjustment separate when forecasting next month. It might expire.</p></details>
+<div class="links"><a href="sample-bills/azure.csv" download>Azure CSV</a><a href="https://findcloudcost.com/azure-cost-analyzer/">Azure demo (online)</a></div>
+</article>
+<article>
+<div class="label">03 &nbsp; Google Cloud</div>
+<h2>Why is the result twice as high?</h2>
+<table aria-label="Google Cloud unrounded charges"><thead><tr><th>Row</th><th>Amount</th></tr></thead>
+<tbody><tr><td>Cloud SQL</td><td>$21.134</td></tr><tr><td>Credit</td><td>−$1.129</td></tr><tr><td>Cloud Storage</td><td>$4.005</td></tr><tr><td>Invoice total</td><td>$24.010</td></tr></tbody></table>
+<p>Summing the column gives $48.02. Which row belongs outside the sum?</p>
+<details><summary>Check the total</summary><p><strong>Use the last row to verify the result.</strong> The first three rows already add up to $24.01. Preserve precision until you have added all the detail rows.</p></details>
+<div class="links"><a href="sample-bills/google.csv" download>Google Cloud CSV</a><a href="https://findcloudcost.com/gcp-cost-analyzer/">GCP demo (online)</a></div>
+</article>
+<article>
+<div class="label">04 &nbsp; OpenAI</div>
+<h2>What does a request cost?</h2>
+<table aria-label="OpenAI activity and billing coverage"><thead><tr><th>Date</th><th>Requests</th><th>Cost</th></tr></thead>
+<tbody><tr><td>Jan 1</td><td>24</td><td>$0.02</td></tr><tr><td>Jan 2</td><td>17</td><td>Missing</td></tr></tbody></table>
+<p>Can you divide $0.02 by all 41 requests to estimate the two-day average?</p>
+<details><summary>Match the dates</summary><p><strong>Only January 1 has both figures.</strong> That day averaged about $0.000833 per request. Get the missing cost before including January 2. A missing amount could be greater than zero.</p></details>
+<div class="links"><a href="sample-bills/activity.csv" download>Usage CSV</a><a href="sample-bills/openai.csv" download>Cost CSV</a><a href="https://findcloudcost.com/openai-cost-analyzer/">AI demo (online)</a></div>
+</article>
+</div>
+<footer><a href="finops-checklists/monthly-finops-checklist.md" download>Download the monthly checklist</a><a href="https://findcloudcost.com/workspace/">Try the free workspace (online) →</a></footer>
+<p class="intro">The workspace has its own sample portfolio. Use one CSV at a time to reproduce these exercises. Keep real invoices, credentials and customer data private.</p>
+</main>
+</html>
